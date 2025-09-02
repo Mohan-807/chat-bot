@@ -2,10 +2,10 @@
   "$schema": "../../node_modules/ng-packagr/ng-package.schema.json",
   "dest": "../../dist/chat-widget",
   "lib": {
-    "entryFile": "src/public-api.ts",
-    "assets": [
-      "src/lib/components/**/*.html",
-      "src/lib/components/**/*.scss"
-    ]
-  }
+    "entryFile": "src/public-api.ts"
+  },
+  "assets": [
+    "src/lib/components/**/*.html",
+    "src/lib/components/**/*.scss"
+  ]
 }
