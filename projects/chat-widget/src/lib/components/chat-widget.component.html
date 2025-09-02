@@ -1,0 +1,111 @@
+<div
+  class="chat-widget-container"
+  [class.visible]="isVisible"
+  [class.dark-theme]="theme === 'dark'"
+  [style.--chat-primary-color]="primaryColor"
+  [style.--chat-bg-color]="theme === 'dark' ? '#2d2d2d' : '#ffffff'"
+>
+  <div class="chat-widget-backdrop" (click)="close()" *ngIf="isVisible"></div>
+
+  <div class="chat-widget-panel" #chatPanel>
+    <!-- Header -->
+    <div class="chat-header">
+      <div class="chat-header-content">
+        <p-avatar
+          *ngIf="logoUrl"
+          [image]="logoUrl"
+          shape="circle"
+          size="normal"
+        ></p-avatar>
+        <div class="chat-title">
+          <h4>{{ title || "Chat Assistant" }}</h4>
+          <span class="chat-status" [class.connected]="isConnected">
+            {{ isConnected ? "Online" : "Connecting..." }}
+          </span>
+        </div>
+      </div>
+      <p-button
+        icon="pi pi-times"
+        [rounded]="true"
+        [text]="true"
+        size="small"
+        (onClick)="close()"
+        pTooltip="Close chat"
+        tooltipPosition="bottom"
+      ></p-button>
+    </div>
+
+    <!-- Messages Area -->
+    <div class="chat-messages">
+  <div #messagesContainer class="messages-list-container">
+    <div class="messages-list">
+      <div
+        *ngFor="let message of messages; trackBy: trackMessage"
+        class="message-wrapper"
+        [class.user-message]="message.sender === 'user'"
+        [class.bot-message]="message.sender === 'bot'"
+      >
+        <!-- Bot Icon on Left -->
+        <ng-container *ngIf="message.sender === 'bot'">
+          <div class="avatar bot-avatar">
+            <i class="pi pi-desktop"></i>
+
+          </div>
+        </ng-container>
+
+        <div class="message-bubble">
+          <div class="message-content">{{ message.content }}</div>
+          <div class="message-time">
+            {{ formatTime(message.timestamp) }}
+          </div>
+        </div>
+
+        <!-- User Icon on Right -->
+        <ng-container *ngIf="message.sender === 'user'">
+          <div class="avatar user-avatar">
+            <i class="pi pi-user"></i>
+          </div>
+        </ng-container>
+      </div>
+
+      <!-- Typing Indicator -->
+      <div *ngIf="isTyping" class="message-wrapper bot-message">
+        <div class="avatar bot-avatar">
+          <i class="pi pi-robot"></i>
+        </div>
+        <div class="message-bubble typing-indicator">
+          <div class="typing-dots">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+    <div class="chat-input-wrapper">
+      <input
+        type="text"
+        pInputText
+        [(ngModel)]="currentMessage"
+        [placeholder]="placeholder || 'Type your message...'"
+        (keyup.enter)="sendMessage()"
+        [disabled]="isSending"
+        class="chat-input"
+        #messageInput
+      />
+      <p-button
+        icon="pi pi-send"
+        [rounded]="true"
+        [disabled]="!currentMessage.trim() || isSending"
+        (onClick)="sendMessage()"
+        size="small"
+        pTooltip="Send message"
+        tooltipPosition="top"
+      ></p-button>
+    </div>
+  </div>
+</div>

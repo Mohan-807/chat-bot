@@ -1,0 +1,111 @@
+<div class="demo-container">
+  <!-- Header -->
+  <header class="demo-header">
+    <div class="container">
+      <h1>Chatbot</h1>
+     <!-- <p class="lead">Add sub heading here</p> -->
+    </div>
+
+  <!-- Floating Chat Trigger -->
+
+  </header>
+
+
+
+  <!-- Main Content -->
+  <main class="demo-main">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-8 mx-auto">
+          <div class="card shadow-lg">
+            <div class="card-body p-5">
+              <h2 class="h4 mb-4">Interactive Demo</h2>
+              
+              <!-- Theme Toggle -->
+              <div class="row mb-4">
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label class="form-label">Theme:</label>
+                    <div class="btn-group w-100" role="group">
+                      <input 
+                        type="radio" 
+                        class="btn-check" 
+                        name="theme" 
+                        id="light"
+                        [value]="'light'"
+                        [(ngModel)]="currentTheme"
+                      >
+                      <label class="btn btn-outline-primary" for="light">Light</label>
+                      
+                      <input 
+                        type="radio" 
+                        class="btn-check" 
+                        name="theme" 
+                        id="dark"
+                        [value]="'dark'"
+                        [(ngModel)]="currentTheme"
+                      >
+                      <label class="btn btn-outline-primary" for="dark">Dark</label>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label for="colorPicker" class="form-label">Primary Color:</label>
+                    <input 
+                      type="color" 
+                      class="form-control form-control-color" 
+                      id="colorPicker"
+                      [(ngModel)]="primaryColor"
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <!-- Control Buttons -->
+              <div class="d-flex gap-3 mb-4">
+                <button 
+                  type="button" 
+                  class="btn btn-primary"
+                  (click)="openChat()"
+                >
+                  <i class="pi pi-comments"></i> Open Chat
+                </button>
+                
+                <button 
+                  type="button" 
+                  class="btn btn-secondary"
+                  (click)="closeChat()"
+                >
+                  <i class="pi pi-times"></i> Close Chat
+                </button>
+                
+                <button 
+                  type="button" 
+                  class="btn btn-info"
+                  (click)="toggleChat()"
+                >
+                  <i class="pi pi-eye"></i> Toggle Chat
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <div class="chat-trigger" (click)="toggleChat()">
+    <i class="pi pi-comments"></i>
+  </div>
+
+  <!-- chat-widget -->
+  <chat-widget 
+    #chatWidget
+    [logoUrl]="logoUrl"
+    [theme]="currentTheme"
+    [primaryColor]="primaryColor"
+    [title]="'Demo Chat Assistant'"
+    [welcomeMessage]="'Hello! This is a demo of the Chat Widget. Try sending a message!'"
+  ></chat-widget>
+</div>
